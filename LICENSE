@@ -1,0 +1,9 @@
+Copyright (c) 2026 Selèda. All rights reserved.
+
+This software is proprietary. You may not copy, modify, distribute, sell or
+host it for others without written permission from the copyright holder.
+This demo may be viewed by anyone; the code may not be reused.
+
+Third-party code included:
+- QR code encoder by Kazuhiko Arase (MIT License), via qrcode-terminal.
+- Icons from Lucide (ISC License).
