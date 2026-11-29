@@ -79,11 +79,10 @@ td small{color:var(--mute);display:block}.acts{display:flex;gap:6px;justify-cont
 .mb{padding:18px;overflow:auto}.mf{display:flex;justify-content:flex-end;gap:8px;padding:14px 18px;border-top:1px solid var(--line);flex-wrap:wrap}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:11px 18px;border-radius:12px;z-index:60;max-width:calc(100% - 32px);box-shadow:0 10px 30px #0005}.toast.err{background:var(--red);color:#fff}
 @media(max-width:1100px){.g3{grid-template-columns:1fr 1fr}}
-@media(max-width:900px){.shell{grid-template-columns:1fr}.side{position:fixed;inset:0 auto 0 0;width:260px;z-index:40;transform:translateX(-100%);transition:transform .2s}.side.open{transform:none;box-shadow:0 0 0 100vmax #0007}.top .burger{display:inline-flex}.g2,.g3{grid-template-columns:1fr}.content{padding:16px}.top{padding:10px 16px}}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.side{position:fixed;inset:0 auto 0 0;width:260px;z-index:40;transform:translateX(-100%);transition:transform .2s;height:100vh;height:100dvh;overscroll-behavior:contain;padding-bottom:calc(18px + env(safe-area-inset-bottom))}.side>*{flex-shrink:0}.side.open{transform:none;box-shadow:0 0 0 100vmax #0007}.top .burger{display:inline-flex}.g2,.g3{grid-template-columns:1fr}.content{padding:16px}.top{padding:10px 16px}}
 @media(max-width:600px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{flex-direction:column;align-items:flex-start;padding:12px;gap:8px}.tile b{font-size:20px}.form{grid-template-columns:1fr}.ph h1{font-size:22px}.msg{max-width:92%}.stack thead{display:none}.stack tr{display:block;border-bottom:1px solid var(--line);padding:6px 0}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:5px 12px;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);font-size:12.5px;text-align:left;flex:none}.stack td .cv{min-width:0;text-align:right;overflow-wrap:anywhere}.stack td .acts{justify-content:flex-end}.filters .fld{flex:1 1 140px;min-width:0}}
 @media print{.side,.top,.btn{display:none!important}.shell{display:block}}
 
-body::after{content:"";display:block;height:58px}
 </style>
 </head>
 <body>
@@ -91,8 +90,17 @@ body::after{content:"";display:block;height:58px}
 <div id="modal" class="modal hidden" role="dialog" aria-modal="true"></div>
 <div id="toast" class="toast hidden" role="status"></div>
 <noscript><p style="padding:20px">Selèda Master needs JavaScript.</p></noscript>
-<div id="pvbar" style="position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:45;display:flex;align-items:center;gap:10px;background:#11241ce6;color:#fff;font:500 12.5px Lexend,system-ui,sans-serif;padding:5px 6px 5px 14px;border-radius:22px;box-shadow:0 6px 20px #0004;white-space:nowrap;max-width:calc(100% - 20px);overflow:hidden"><a href="../" style="color:#fff;text-decoration:none;opacity:.85">← All demos</a><span style="opacity:.5">|</span><span style="overflow:hidden;text-overflow:ellipsis">Master demo · sample data · any password signs in</span><button id="pvreset" type="button" style="all:unset;cursor:pointer;background:#f5b301;color:#1b1400;font-weight:600;padding:5px 12px;border-radius:16px">Reset</button></div>
-<script>document.getElementById('pvreset').onclick=()=>{window.__masterReset();location.reload()}</script>
+<style>
+#pvbar{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:45;display:flex;align-items:center;gap:10px;background:#11241ce6;color:#fff;font:500 12.5px Lexend,system-ui,sans-serif;padding:5px 6px 5px 14px;border-radius:22px;box-shadow:0 6px 20px #0004;white-space:nowrap;max-width:calc(100vw - 16px)}
+#pvbar a{color:#fff;text-decoration:none;opacity:.85}#pvbar .sep{opacity:.5}#pvbar .short{display:none}
+#pvbar button{all:unset;cursor:pointer;background:#f5b301;color:#1b1400;font-weight:600;padding:6px 12px;border-radius:16px;flex:none}
+#pvbar button:focus-visible{outline:2px solid #fff}
+@media(max-width:600px){#pvbar{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));transform:none;justify-content:space-between;gap:8px;padding:4px 4px 4px 12px;font-size:12px}#pvbar .long{display:none}#pvbar .short{display:inline}}
+body::after{content:"";display:block;height:64px}
+@media(max-width:900px){.side{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}}
+</style><div id="pvbar" role="note"><a href="../">← <span class="long">All demos</span><span class="short">Demos</span></a><span class="sep">|</span><span class="long">Master demo · sample data · any password signs in</span><span class="short">Master demo</span><button id="pvreset" type="button">Reset demo</button></div>
+<div id="pvconfirm" style="display:none;position:fixed;inset:0;z-index:9500;background:#0008;align-items:center;justify-content:center;padding:16px;font-family:Lexend,system-ui,sans-serif"><div style="background:#fff;color:#11241c;border-radius:16px;padding:20px;max-width:360px;box-shadow:0 20px 60px #0006"><b style="font-size:17px">Reset the demo?</b><p style="margin:8px 0 16px;color:#5d6f67;font-size:14.5px">All changes you made are removed and the sample data starts fresh.</p><div style="display:flex;gap:8px;justify-content:flex-end"><button id="pvno" type="button" style="font:inherit;border:1px solid #d5e2db;background:#fff;border-radius:10px;padding:8px 14px;cursor:pointer">Cancel</button><button id="pvyes" type="button" style="font:inherit;border:0;background:#1f7a4d;color:#fff;border-radius:10px;padding:8px 14px;cursor:pointer">Reset</button></div></div></div>
+<script>{const c=document.getElementById('pvconfirm');document.getElementById('pvreset').onclick=()=>{c.style.display='flex'};document.getElementById('pvno').onclick=()=>{c.style.display='none'};document.getElementById('pvyes').onclick=()=>{try{window.__masterReset()}catch(e){}location.reload()}}</script>
 <script>
 /* Selèda Master demo: a stand-in for the Master server, running inside this page. Sample data only. */
 (function(){
@@ -139,11 +147,11 @@ function tick(){const t=Date.now();for(const i of D.instances)if(i.id!=='i_harar
    if(c.type==='support-request'&&i){i.support={until:iso(t+2*3600e3),by:'School administrator (demo)'};audit(null,`${i.school} allowed support access for 2 hours`)}}}
  for(const tk of D.tickets)for(const m of tk.messages)if(m.by==='vendor'&&!m.internal&&!m.delivered&&t-Date.parse(m.at)>4000)m.delivered=true}
 const pubUser=u=>({id:u.id,username:u.username,name:u.name,role:u.role,active:u.active,mustChange:!!u.mustChange,totp:!!u.totp,created:u.created,lastLogin:u.lastLogin});
-function data(u){tick();save();const owner=u.role==='owner';return{me:pubUser(u),version:'1.1.0',keyReady:true,keyFromEnv:false,settings:D.settings,clients:D.clients,keys:D.keys.map(k=>owner?k:{...k,key:k.masked}),instances:D.instances.map(i=>({...i,online:online(i)})),tickets:D.tickets,releases:D.releases,latest:latest(),commands:D.commands.slice(0,500),users:owner?D.users.map(pubUser):D.users.filter(x=>x.active).map(x=>({id:x.id,name:x.name,role:x.role})),audit:owner?D.audit:[]}}
+function data(u){tick();save();const owner=u.role==='owner';return{me:pubUser(u),version:'1.1.1',keyReady:true,keyFromEnv:false,settings:D.settings,clients:D.clients,keys:D.keys.map(k=>owner?k:{...k,key:k.masked}),instances:D.instances.map(i=>({...i,online:online(i)})),tickets:D.tickets,releases:D.releases,latest:latest(),commands:D.commands.slice(0,500),users:owner?D.users.map(pubUser):D.users.filter(x=>x.active).map(x=>({id:x.id,name:x.name,role:x.role})),audit:owner?D.audit:[]}}
 const out=(c,o)=>new Response(JSON.stringify(o),{status:c,headers:{'Content-Type':'application/json'}});const err=(c,m)=>out(c,{error:m});
 const str=(v,n=200)=>String(v??'').trim().slice(0,n);const pick=(v,l,d)=>l.includes(v)?v:d;
 const H={
- 'GET /api/bootstrap':()=>{const u=ME();return out(200,{version:'1.1.0',setup:false,me:u?pubUser(u):null})},
+ 'GET /api/bootstrap':()=>{const u=ME();return out(200,{version:'1.1.1',setup:false,me:u?pubUser(u):null})},
  'POST /api/login':b=>{const un=str(b.username).toLowerCase();const u=D.users.find(x=>x.username===un&&x.active)||D.users[0];D.me=u.id;u.lastLogin=NOW();audit(u,'Signed in (demo)');save();return out(200,{me:pubUser(u)})},
  'POST /api/logout':()=>{D.me=null;save();return out(200,{ok:true})},
  'POST /api/password':()=>err(400,'Passwords are not used in this demo'),

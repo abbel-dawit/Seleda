@@ -59,4 +59,4 @@ Whatever you choose, remember that a website's browser code can always be viewed
 Replace the files and commit. GitHub Pages republishes within a minute or two. Visitors who already used the demo keep their own saved changes until they press **Reset**.
 
 ---
-Demo of Selèda 5.4.0 and Selèda Master 1.1.0. All schools and people in the sample data are invented.
+Demo of Selèda 5.5.0 and Selèda Master 1.1.1. All schools and people in the sample data are invented.
