@@ -4,9 +4,12 @@ A complete, clickable demo of **Selèda** (ሰሌዳ) that runs on **GitHub Page
 
 | Page | What it is |
 |---|---|
-| `index.html` | Start page with links to both demos |
-| `school/` | The school app with a sample school (Addis Hope Academy) and **18 one-tap demo accounts** |
-| `master/` | **Selèda Master**, the vendor dashboard, with six sample schools, license keys, help tickets, servers and updates |
+| `index.html` | Start page: choose Small school or Large school |
+| `small/` | **Small school** edition: the essentials (students, classes, timetable, attendance, marks, report cards, homework, fees, notices, messages) and **6 one-tap demo accounts** |
+| `large/` | **Large school** edition: every feature (adds school bus, library, salaries, spending, reports, activity log, ID checks, daily tasks, leave) and **18 one-tap demo accounts** |
+| `school/` | Old address — sends visitors to `large/` |
+
+The vendor dashboard (**Selèda Master**) is **not** part of this website. It is a separate private file, `Seleda-Master.html`, that you keep on your own computer.
 
 Everything someone changes is saved **only in their own browser**. Each visitor starts with the same sample data, and each demo has a **Reset** button in the bar at the bottom.
 
@@ -15,7 +18,7 @@ Everything someone changes is saved **only in their own browser**. Each visitor 
 1. Sign in at [github.com](https://github.com). Click **+** → **New repository**.
 2. Name it `seleda-demo`, choose **Public**, and click **Create repository**.
    On a free GitHub account, Pages works only with public repositories (see the note below).
-3. On the new repository's page, click **uploading an existing file**. Drag in **everything inside** this folder: `index.html`, `favicon.svg`, `.nojekyll`, `LICENSE`, `README.md` and the `school` and `master` folders. Then click **Commit changes**.
+3. On the new repository's page, click **uploading an existing file**. Drag in **everything inside** this folder: `index.html`, `favicon.svg`, `.nojekyll`, `LICENSE`, `README.md` and the `small`, `large` and `school` folders. Never upload `Seleda-Master.html`. Then click **Commit changes**.
    - `.nojekyll` is a hidden file. If you can't see it, it doesn't matter much, but upload it if you can.
    - Or use Git instead:
      ```bash
@@ -45,18 +48,23 @@ To use an address like `demo.yourcompany.com`:
 Whatever you choose, remember that a website's browser code can always be viewed by its visitors. This demo contains only browser code and the app's permission rules. It does **not** include the Selèda server, license signing, passwords or any real school's data.
 
 ## Using the demos
-**School app.** Tap **Open the school app**, then **Sign in**, then any role. Passwords are the role plus `123`, for example `teacher` / `teacher123`. Try Amharic and the Ethiopian calendar from the bar at the top.
+**Both editions.** Tap **Sign in**, then any role. Passwords are the role plus `123`, for example `teacher` / `teacher123`. Try Amharic and the Ethiopian calendar from the bar at the top. The two editions keep separate sample data.
 
-**Selèda Master.** You start signed in as the owner; after signing out, any password works. Things to try:
-- Reply to the open ticket #1042. The school answers back after about 10 seconds.
-- Make a license key. Demo keys look real but won't activate a real school.
-- On **Servers**, click **Open as support** for Addis Hope Academy. The school app opens, signed in as *Selèda Support* with a red banner.
-- Approve or block the duplicate server, send a notice, or publish a new version.
+**Small school** hides the modules a small school does not need and offers 6 roles: administrator, principal, teacher, student, parent and accountant. Hidden modules are also refused by the demo server, not only removed from the menu.
 
-**What only works on the real server:** backup files, license activation, real 2-step sign-in codes, and connecting real schools. The demo explains this wherever it comes up.
+**Large school** has everything and all 18 roles.
+
+**Help & support** in the school app only shows how to contact you. The demo has no connection to Selèda Master: no remote support sign-in, no key generator and no licence secrets in the page.
+
+## Selèda Master (private)
+`Seleda-Master.html` is a single file that works offline in Chrome or Edge. Keep it on your computer (or a USB stick), not on a website.
+- A master password protects your licence **signing key**, which is stored encrypted.
+- Record schools and requests, issue **Small** or **Large school** licence keys (`SLD3.…`), send them by WhatsApp, Telegram or email, attach payment receipts, upgrade Small to Large, and keep a help log.
+- **Settings → School app & server** writes your public key and contact details into a Selèda `index.html` (its `SELEDA_CONFIG` block), and gives you a short licence-check script for the school server.
+- Daily automatic backups (last 7 days), optional backup folder, CSV export.
 
 ## Updating the demo
 Replace the files and commit. GitHub Pages republishes within a minute or two. Visitors who already used the demo keep their own saved changes until they press **Reset**.
 
 ---
-Demo of Selèda 5.5.0 and Selèda Master 1.1.1. All schools and people in the sample data are invented.
+Demo of Selèda 5.5.0 (Small school and Large school editions). All schools and people in the sample data are invented.
